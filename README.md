@@ -5,7 +5,7 @@
   <img src="assets/readme/hero.webp" width="100%" alt="A 3D foundry running through one day. The pen below draws the furnace's power. At 12:23 heat 7 is ready, its mould is not, and the hot metal waits 45 minutes.">
 </picture>
 
-**[Open the live demo](https://factorytwin-energyos.vercel.app)** · [See the plan](#the-plan) · [Turn the furnace](#turn-the-furnace) · [Run it yourself](#run-it-yourself)
+**[Open the live demo](https://factorytwin-energyos.vercel.app)** · [Play the film](assets/readme/hero.webp) · [See the plan](#the-plan) · [Turn the furnace](#turn-the-furnace) · [Run it yourself](#run-it-yourself)
 
 </div>
 
