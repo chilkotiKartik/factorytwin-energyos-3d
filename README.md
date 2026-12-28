@@ -5049,15 +5049,11 @@ Want the detailed ones? These come straight from the app's own scene, and GitHub
 
 ```mermaid
 flowchart LR
-  A[Meter readings] --> B[Energy per heat]
-  B --> C{Used more<br>than expected?}
-  C -- yes --> D[Show the reason]
-  D --> E[Work out a better start]
-  E --> F{Supervisor<br>decides}
-  F -- approve --> G[Run the day]
-  F -- reject --> E
-  G --> H[Compare and prove]
-  H --> A
+  A[Read the meter] --> B[Find the wait]
+  B --> C[Plan a better start]
+  C --> D{Supervisor<br>says yes?}
+  D -- no --> C
+  D -- yes --> E[Run it, prove it]
 ```
 
 Next.js 16, React 19, TypeScript, Tailwind CSS 4, three.js, Drizzle on SQLite. [The architecture notes](docs/ARCHITECTURE.md) cover the data model, the scheduler and security.
