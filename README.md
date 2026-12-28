@@ -5047,14 +5047,7 @@ Want the detailed ones? These come straight from the app's own scene, and GitHub
 
 <img src="assets/readme/how.svg" width="100%" alt="Four floors pulled apart. Screens: React pages, the 3D foundry and phones. Server: sign-in, roles and services. Rules: plain functions for energy, tariff, anomaly and schedule. Records: SQLite and a sealed audit log.">
 
-```mermaid
-flowchart LR
-  A[Read the meter] --> B[Find the wait]
-  B --> C[Plan a better start]
-  C --> D{Supervisor<br>says yes?}
-  D -- no --> C
-  D -- yes --> E[Run it, prove it]
-```
+One loop runs through all four floors: read the meter, find the wait, plan a better start, let a person decide, then prove the result.
 
 Next.js 16, React 19, TypeScript, Tailwind CSS 4, three.js, Drizzle on SQLite. [The architecture notes](docs/ARCHITECTURE.md) cover the data model, the scheduler and security.
 
