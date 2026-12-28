@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/*
+ * FactoryTwin EnergyOS design tokens: a light, plain shop-floor theme.
+ *
+ * The page is the grey of a painted control panel, sheets are near-white, and
+ * one orange is reserved for the thing that costs money: metal kept hot while
+ * it waits, and heats that used more than expected. Every text colour keeps
+ * at least 4.5:1 against --canvas, --surface and --surface-3.
+ */
+:root {
+  --canvas: #e6eae9;
+  --surface: #f8faf9;
+  --surface-solid: #f8faf9;
+  --surface-2: #fdfefe;
+  --surface-3: #ecf0ef;
+  --hover: #d8dfdd;
+  --line: #c6cfcd;
+  --line-strong: #7f8e8f;
+
+  --ink: #17262b;
+  --ink-2: #43555b;
+  --ink-3: #5b6c71;
+
+  /* Furnace: drawing power, and holding hot metal. */
+  --melt: #3d6672;
+  --hold: #d9480f;
+  --hold-light: #ee7a48;
+
+  --amber: #ab3407;
+  --amber-mark: #d9480f;
+  --amber-soft: #fae8df;
+  --teal: #1d6249;
+  --teal-mark: #2a7d60;
+  --teal-soft: #dfece6;
+  --red: #9d1a34;
+  --red-mark: #b3233f;
+  --red-soft: #f6e1e4;
+  --blue: #285a86;
+  --blue-soft: #e0eaf2;
+
+  --accent: #17464f;
+  --accent-strong: #0f353c;
+  --on-accent: #ffffff;
+
+  /* Tariff windows. */
+  --band-normal: #e3e7e2;
+  --band-solar: #f1dd9a;
+  --band-solar-ink: #4b3c06;
+  --band-peak: #ecd3d7;
+  --band-offpeak: #d3e0ea;
+
+  --focus: #3d6672;
+
+  /* The control cabinet: header, menu and the front page's opening. */
+  --steel: #161d20;
+  --steel-2: #232c30;
+  --steel-line: #3a464b;
+  --steel-ink: #f1f5f4;
+  --steel-ink-2: #b3c0c2;
+  --hold-on-steel: #ff9d73;
+
+  /* Chart-recorder paper, with its printed green grid. */
+  --paper: #fbfcf6;
+  --paper-grid: #cfe0d1;
+  --paper-grid-strong: #a9c7af;
+  --paper-hold: #fbdccb;
+
+  /* Safety posters and cartoons: black ink, sky blue and yellow. Orange is for hot metal only. */
+  --poster-ink: #12181a;
+  --poster-paper: #fbfcf6;
+  --poster-orange: #ee5a1c;
+  --poster-yellow: #ffcf4a;
+  --poster-sky: #bfe0ea;
+}
+
+/*
+ * Inside the portal: painted-machine green, crane yellow and white sheets.
+ * Sections are ruled off like a drawing or a log sheet, not boxed.
+ * Pen blue marks what is selected. Orange-red is only for waiting metal and problems.
+ */
+.portal {
+  --canvas: #fbfcfa;
+  --surface: #fbfcfa;
+  --surface-solid: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #edf2ef;
+  --hover: #e0e9e4;
+  --line: #ccd6d2;
+  --line-strong: #7b8b88;
+  --ink: #18242a;
+  --ink-2: #3f5057;
+  --ink-3: #56676d;
+  --accent: #1f544b;
+  --accent-strong: #153c36;
+  --focus: #1c62a8;
+  --steel: #1c463f;
+  --steel-2: #2a5a52;
+  --steel-line: #4c766e;
+  --steel-ink-2: #c3d6d0;
+  --hole: #fbfcfa;
+}
+
+@theme inline {
+  --color-crane: #e9bd3a;
+  --color-pen: #1c62a8;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-melt: var(--melt);
+  --color-hold: var(--hold);
+  --color-amber: var(--amber);
+  --color-amber-mark: var(--amber-mark);
+  --color-amber-soft: var(--amber-soft);
+  --color-teal: var(--teal);
+  --color-teal-mark: var(--teal-mark);
+  --color-teal-soft: var(--teal-soft);
+  --color-red: var(--red);
+  --color-red-mark: var(--red-mark);
+  --color-red-soft: var(--red-soft);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-steel: var(--steel);
+  --color-steel-2: var(--steel-2);
+  --color-steel-line: var(--steel-line);
+  --color-steel-ink: var(--steel-ink);
+  --color-steel-ink-2: var(--steel-ink-2);
+  --color-paper: var(--paper);
+  --color-hold-on-steel: var(--hold-on-steel);
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.015em;
+  --text-headline: 1.875rem;
+  --text-headline--line-height: 1.2;
+  --text-headline--letter-spacing: -0.01em;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.3;
+  --radius-control: 0.3125rem;
+  --font-sans: var(--font-anek), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: light;
+  background: var(--canvas);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Holding is always hatched as well as orange, so it never relies on colour alone. */
+.hatch-amber {
+  background: repeating-linear-gradient(135deg, var(--hold) 0 5px, var(--hold-light) 5px 7px);
+}
+
+/* Wide letters, like the plates on plant equipment. For page headings and lead figures only. */
+.condensed {
+  font-stretch: 78%;
+}
+
+/* A section of a portal page: a rule and a heading. No box. */
+.portal .panel {
+  background: none;
+  border-radius: 0;
+  border-top: 2px solid var(--ink);
+}
+.portal .panel > header,
+.portal .panel > .panel-body {
+  padding-inline: 0;
+}
+.portal .panel > header {
+  padding-top: 0.625rem;
+}
+.portal .panel :is(th, td):first-child {
+  padding-left: 0;
+}
+.portal .panel :is(th, td):last-child {
+  padding-right: 0;
+}
+.portal .panel thead th {
+  color: var(--ink-2);
+  border-bottom-color: var(--ink);
+}
+
+.wide {
+  font-stretch: 118%;
+}
+
+/* Cut-out sign lettering for the public pages. Never for figures in the app. */
+.poster {
+  font-family: var(--font-londrina), var(--font-sans);
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.on-steel :focus-visible {
+  outline-color: var(--band-solar);
+}
+
+/* The punched feed holes along the edges of a chart roll. --hole is whatever lies behind the paper. */
+.feed-holes {
+  height: 16px;
+  background: radial-gradient(circle at center, var(--hole, var(--canvas)) 0 3.2px, transparent 3.7px) 0 50% / 22px 16px repeat-x;
+}
+
+/* An invisible slider over the chart: its value is the minute under the pen. */
+.pen-range {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.pen-range::-webkit-slider-runnable-track {
+  height: 100%;
+}
+.pen-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+.pen-range::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 6px)); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Posters lean towards the mouse, like a sheet held in the hand. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tilt {
+    perspective: 1100px;
+  }
+  .tilt-sheet {
+    transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 260ms;
+    will-change: transform;
+  }
+  .tilt:hover .tilt-sheet {
+    transform: rotateX(calc(var(--ty, 0) * -13deg)) rotateY(calc(var(--tx, 0) * 16deg)) translateZ(26px);
+    box-shadow: calc(var(--tx, 0) * -34px) calc(22px + var(--ty, 0) * -20px) 34px -12px rgb(18 24 26 / 0.42);
+  }
+}
+
+/* Comic panels stand up from the page as they scroll in. No script; older browsers just show them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .panel-in {
+      transform-origin: 50% 100%;
+      animation: standUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes standUp {
+  from { transform: perspective(900px) rotateX(-52deg) translateY(40px); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    --surface: #fff;
+    --surface-solid: #fff;
+    --surface-2: #f6f6f4;
+    --surface-3: #eeeeea;
+    --line: #ddd;
+    --line-strong: #bbb;
+    --ink: #111;
+    --ink-2: #333;
+    --ink-3: #555;
+    --canvas: #fff;
+  }
+  @page {
+    margin: 10mm;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  .panel-in {
+    animation: none !important;
+  }
+  .tilt-sheet {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* The heat register: one ruled line per heat. */
+.register :is(th, td) {
+  padding: 0.35rem 1.1rem 0.35rem 0;
+  text-align: left;
+  vertical-align: middle;
+}
+.register thead th {
+  padding-block: 0.5rem 0.3rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+.register tbody tr {
+  border-bottom: 1px solid var(--line-strong);
+}
+.register tbody tr:hover {
+  background: var(--hover);
+}
+.register .r {
+  text-align: right;
+}
