@@ -288,6 +288,8 @@ test("the labels in the 3D view stay clear of each other and of the sheets", asy
       const bad = all.flatMap((a, i) => all.slice(i + 1).filter((b) => a.r.left < b.r.right && b.r.left < a.r.right && a.r.top < b.r.bottom && b.r.top < a.r.bottom).map((b) => `${a.name} and ${b.name}`));
       return { shown: labels.length, bad };
     });
+  // Labels move with each drawn frame, and a machine without a graphics chip draws about one a second.
+  const timeout = 60_000;
   await login(page, "analyst@foundry-a.test");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/dashboard");
@@ -297,14 +299,21 @@ test("the labels in the 3D view stay clear of each other and of the sheets", asy
   test.skip(!(await live.isVisible()), "no 3D here");
   for (const [width, height] of [[1440, 900], [1366, 768], [1280, 720], [1024, 768], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
-    await expect.poll(async () => (await clashes()).bad, { message: `${width} x ${height}` }).toEqual([]);
-    expect((await clashes()).shown).toBeGreaterThanOrEqual(4);
+    await expect
+      .poll(
+        async () => {
+          const { shown, bad } = await clashes();
+          return { bad, enough: shown >= 4 };
+        },
+        { message: `${width} x ${height}`, timeout },
+      )
+      .toEqual({ bad: [], enough: true });
   }
   // Going to one place and back must bring the labels back.
   const look = page.getByRole("navigation", { name: "Look at" });
   await look.getByRole("button", { name: "Scrap bay" }).click();
   await expect(page.locator(".f-pin").first()).toBeHidden();
   await page.getByRole("button", { name: "Whole foundry" }).click();
-  await expect.poll(async () => (await clashes()).shown).toBe(5);
-  await expect.poll(async () => (await clashes()).bad).toEqual([]);
+  await expect.poll(async () => (await clashes()).shown, { timeout }).toBe(5);
+  await expect.poll(async () => (await clashes()).bad, { timeout }).toEqual([]);
 });

@@ -51,8 +51,16 @@ test("three phones run one shift, through a lost signal, to a closed day", async
   // The rules refuse a pour in the very minute the heat started.
   await furnace.waitForTimeout(60_000 - (Date.now() % 60_000) + 500);
   await furnace.context().setOffline(true);
-  // A reload can let one request out before the browser applies "offline" to the new page.
   await furnace.context().route("**/api/**", (r) => r.abort("internetdisconnected"));
+  // A request held back by either of these can still get out while the page reloads,
+  // so the old page and the new one also stop asking by themselves.
+  const cut = () => {
+    const real = window.fetch;
+    window.fetch = (...a) => (localStorage.getItem("e2e.no-signal") && String(a[0]).includes("/api/") ? Promise.reject(new TypeError("Failed to fetch")) : real(...a));
+  };
+  await furnace.evaluate(() => localStorage.setItem("e2e.no-signal", "1"));
+  await furnace.context().addInitScript(cut);
+  await furnace.evaluate(cut);
   // A request already under way can still get through, so tap only once nothing does.
   await expect.poll(() => furnace.evaluate(() => fetch("/api/health", { cache: "no-store" }).then(() => "through", () => "lost"))).toBe("lost");
   const tappedAt = Date.now();
@@ -66,6 +74,7 @@ test("three phones run one shift, through a lost signal, to a closed day", async
   await expect(supervisor.locator(".head .big")).toHaveText("Heat 1 is melting");
 
   // Back online: it arrives once, with the time it was made.
+  await furnace.evaluate(() => localStorage.removeItem("e2e.no-signal"));
   await furnace.context().unroute("**/api/**");
   await furnace.context().setOffline(false);
   await expect(supervisor.locator(".head .k")).toHaveText("1 of 2 poured", { timeout: 20_000 });
